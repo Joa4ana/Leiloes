@@ -3,6 +3,7 @@ import java.sql.Connection;
 import javax.swing.JOptionPane;
 import java.sql.ResultSet;
 import java.util.ArrayList;
+import java.sql.SQLException;
 
 public class ProdutosDAO {
 
@@ -69,6 +70,23 @@ public class ProdutosDAO {
         }
 
         return lista;
+    }
+
+    void venderProduto(int id) {
+      String sql = "UPDATE produtos SET status = 'Vendido' WHERE id = ?";
+
+    Connection conn = new conectaDAO().connectDB();
+    PreparedStatement pstm = null;
+
+    try {
+        pstm = conn.prepareStatement(sql);
+        pstm.setInt(1, id);
+        pstm.execute();
+
+        pstm.close();
+    } catch (SQLException erro) {
+        JOptionPane.showMessageDialog(null, "Erro ao vender produto: " + erro.getMessage());
+    }
     }
 
 }

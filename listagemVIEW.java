@@ -1,16 +1,8 @@
 
 import java.util.ArrayList;
+import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
-
-/**
- *
- * @author Adm
- */
 public class listagemVIEW extends javax.swing.JFrame {
 
     /**
@@ -136,8 +128,19 @@ public class listagemVIEW extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnVenderActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVenderActionPerformed
+           try {
+        int id = Integer.parseInt(id_produto_venda.getText());
+
+        ProdutosDAO produtosdao = new ProdutosDAO();
+        produtosdao.venderProduto(id);
+
+        listarProdutos(); // Atualiza a tabela
+        JOptionPane.showMessageDialog(null, "Produto vendido!");
+    } catch (NumberFormatException e) {
+        JOptionPane.showMessageDialog(null, "Digite um ID válido.");
+    }
         String id = id_produto_venda.getText();
-        
+    
         ProdutosDAO produtosdao = new ProdutosDAO();
         
         //produtosdao.venderProduto(Integer.parseInt(id));
